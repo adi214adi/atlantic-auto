@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlantic Auto Import — Авто из США под ключ в Грузии</title>
+  <meta name="description" content="Atlantic Auto Import — авто из США под ключ в Грузии. Copart/IAAI, VIN-проверка, фиксированная цена, контроль на каждом этапе." />
+
+  <!--
+    ATLANTIC AUTO — FULL WORKING SINGLE-FILE SITE
+    - No external libraries
+    - RU / EN / KA i18n
+    - Lead actions via WhatsApp (works without backend)
+    - Ready to extend (cases/testimonials/faq generated from data)
+  -->
+
+  <style>
+    :root{
+      --bg0:#060b18;
+      --bg1:#071022;
+      --glass:rgba(255,255,255,.08);
+      --glass2:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.14);
+      --stroke2:rgba(255,255,255,.22);
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.78);
+      --muted2:rgba(255,255,255,.62);
+      --gold:#d4a850;
+      --gold2:#c89b3c;
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 24px;
+      --max: 1200px;
+
+      --btnGrad: linear-gradient(135deg, #f2d67f, #c6932f);
+      --ease: .18s ease;
+      --ease2: .28s ease;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ height:100%; }
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 900px at 30% 0%, #0b1a3a 0%, var(--bg0) 58%, #030610 100%);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+
+    /* =========================
+       Decorative background
+    ========================== */
+    .stars{
+      position:absolute; inset:-220px -220px -220px -220px;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 35%, rgba(255,255,255,.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 85% 75%, rgba(255,255,255,.32) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 55% 55%, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(2px 2px at 20% 50%, rgba(255,255,255,.22) 50%, transparent 51%),
+        radial-gradient(1px 1px at 90% 25%, rgba(255,255,255,.28) 50%, transparent 51%);
+      opacity:.62;
+      pointer-events:none;
+      filter: blur(.2px);
+    }
+
+    .orb{
+      position:absolute;
+      width: 680px; height: 680px;
+      right:-280px; top:-220px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.10), transparent 55%),
+        radial-gradient(circle at 50% 60%, rgba(212,168,80,.16), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.10), transparent 60%);
+      border-radius: 50%;
+      opacity:.9;
+      pointer-events:none;
+      filter: blur(.3px);
+    }
+
+    .glow{
+      position:absolute;
+      width: 360px; height: 360px;
+      left: -140px; bottom: -140px;
+      background: radial-gradient(circle, rgba(212,168,80,.22) 0%, transparent 70%);
+      pointer-events:none;
+      filter: blur(2px);
+    }
+
+    /* =========================
+       Buttons / Inputs
+    ========================== */
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-weight: 900;
+      letter-spacing:.2px;
+      white-space:nowrap;
+      background: var(--btnGrad);
+      color:#0b0f1a;
+      box-shadow: 0 14px 34px rgba(200,155,60,.28);
+      transition: var(--ease);
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 18px 40px rgba(200,155,60,.35); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn.secondary{
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: none;
+    }
+    .btn.secondary:hover{
+      border-color: rgba(255,255,255,.32);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+
+    .field{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+    }
+    .prefix{
+      color: rgba(255,255,255,.78);
+      font-weight:800;
+      font-size:14px;
+      white-space:nowrap;
+    }
+    input, select{
+      width:100%;
+      background:transparent;
+      border:none;
+      outline:none;
+      color:#fff;
+      font-size:15px;
+    }
+    input::placeholder{ color: rgba(255,255,255,.55); }
+    select option{ color:#111; }
+
+    /* =========================
+       Language switch
+    ========================== */
+    .lang{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-left:auto;
+    }
+    .lang button{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.32);
+      background: rgba(0,0,0,.18);
+      color:#fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight:800;
+      font-size:12px;
+      cursor:pointer;
+      transition: var(--ease);
+      backdrop-filter: blur(8px);
+    }
+    .lang button:hover{ border-color: rgba(255,255,255,.55); transform: translateY(-1px); }
+    .lang button.active{
+      background: var(--btnGrad);
+      color:#0b0f1a;
+      border-color: transparent;
+    }
+
+    /* =========================
+       Section base
+    ========================== */
+    .section{
+      padding: 78px 0;
+      position:relative;
+    }
+    .section-title{
+      text-align:center;
+      font-size: 34px;
+      letter-spacing:.4px;
+      text-transform: uppercase;
+      margin-bottom: 44px;
+    }
+    .subTitle{
+      text-align:center;
+      margin: -26px auto 38px;
+      max-width: 880px;
+      color: var(--muted2);
+      line-height:1.6;
+      font-size: 14px;
+    }
+
+    /* =========================
+       HERO (full background image)
+    ========================== */
+    header.hero{
+      position:relative;
+      min-height: 100vh;
+      padding: 28px 0 46px;
+      overflow:hidden;
+
+      /* Car image is full background */
+      background:
+        radial-gradient(1200px 900px at 20% 0%, rgba(12,26,62,.85) 0%, rgba(6,11,24,.92) 52%, rgba(3,6,16,.96) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.72)),
+        url("assets/img/hero-car.jpg") center/cover no-repeat;
+    }
+
+    header.hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 520px at 75% 40%, rgba(212,168,80,.20), transparent 62%),
+        radial-gradient(520px 520px at 40% 80%, rgba(255,255,255,.08), transparent 65%);
+      pointer-events:none;
+    }
+
+    .hero-topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 18px;
+      position:relative;
+      z-index:3;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 42px;
+      align-items:center;
+      position:relative;
+      z-index:3;
+      padding-top: 6px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom: 18px;
+    }
+    .brand-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      max-width: 380px;
+    }
+    .brand-badge img{
+      width: 290px;
+      height: auto;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.55));
+      border-radius: 10px;
+    }
+
+    .hero-title{
+      font-size: 48px;
+      line-height:1.06;
+      letter-spacing:.2px;
+      margin: 10px 0 14px;
+      text-transform: uppercase;
+    }
+    .hero-bullets{
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.75;
+      margin-bottom: 20px;
+    }
+    .hero-usp{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 18px 0 18px;
+    }
+    .chip{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      color: rgba(255,255,255,.9);
+    }
+    .chip .dot{
+      width:8px;height:8px;border-radius:999px;background: rgba(242,214,127,.95);
+      box-shadow: 0 10px 20px rgba(200,155,60,.35);
+    }
+
+    .lead-form{
+      display:flex;
+      gap:12px;
+      align-items:stretch;
+      max-width: 560px;
+    }
+    .form-note{
+      font-size: 12px;
+      color: var(--muted2);
+      margin-top: 10px;
+      padding-left: 6px;
+    }
+
+    /* Right hero card (keeps layout, but not “image block”) */
+    .hero-right{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius2);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-right::before{
+      content:"";
+      position:absolute; inset:-120px -120px auto auto;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(212,168,80,.16) 0%, transparent 70%);
+      pointer-events:none;
+      filter: blur(2px);
+    }
+    .hero-right h3{
+      font-size: 18px;
+      letter-spacing:.2px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .hero-right p{
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.55;
+      margin-bottom: 14px;
+    }
+
+    .hero-kpis{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .kpi{
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 14px;
+    }
+    .kpi .v{
+      font-weight: 900;
+      font-size: 18px;
+      color: rgba(242,214,127,.95);
+      margin-bottom: 4px;
+    }
+    .kpi .t{
+      font-size: 12px;
+      color: var(--muted2);
+      line-height:1.35;
+    }
+
+    /* Social icons */
+    .socials{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      margin-top: 18px;
+    }
+    .socials a{
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,.20);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      transition: var(--ease);
+    }
+    .socials a:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.30); }
+    .socials svg{ width:22px; height:22px; opacity:.95; }
+
+    /* =========================
+       TRUST BAR
+    ========================== */
+    .trustbar{
+      margin-top: 22px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 12px;
+      align-items:center;
+      color: rgba(255,255,255,.86);
+    }
+    .trust{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+    }
+    .trust .ic{
+      width:28px;height:28px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(242,214,127,.95), rgba(200,155,60,.55));
+      display:flex;align-items:center;justify-content:center;
+      color:#121624;
+      font-weight:900;
+      box-shadow: 0 14px 34px rgba(200,155,60,.20);
+      flex: 0 0 auto;
+    }
+
+    /* =========================
+       WHY (with arrow flow)
+    ========================== */
+    .why{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    }
+    .why-row{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items:stretch;
+    }
+    .why-item{
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      text-align:left;
+      position:relative;
+      overflow:hidden;
+    }
+    .why-item::before{
+      content:"";
+      position:absolute; inset:-120px auto auto -140px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(212,168,80,.10) 0%, transparent 70%);
+      pointer-events:none;
+      filter: blur(2px);
+    }
+    .why-head{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      margin-bottom: 10px;
+      position:relative;
+      z-index:2;
+    }
+    .why-icon{
+      width:46px;height:46px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(242,214,127,.95), rgba(200,155,60,.55));
+      display:flex;align-items:center;justify-content:center;
+      color:#121624;
+      font-weight:900;
+      box-shadow: 0 14px 34px rgba(200,155,60,.20);
+      flex: 0 0 auto;
+    }
+    .why-item h3{
+      font-size: 14px;
+      color:#fff;
+      margin-bottom: 2px;
+      text-transform: none;
+    }
+    .why-item p{
+      font-size: 12px;
+      color: var(--muted2);
+      line-height:1.45;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Arrow connectors (desktop) */
+    .why-item:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      right:-10px; top: 50%;
+      width: 22px; height: 22px;
+      border-top: 2px solid rgba(242,214,127,.55);
+      border-right: 2px solid rgba(242,214,127,.55);
+      transform: translateY(-50%) rotate(45deg);
+      filter: drop-shadow(0 10px 20px rgba(200,155,60,.20));
+    }
+
+    /* =========================
+       PROCESS (with arrows)
+    ========================== */
+    .process{
+      background: linear-gradient(180deg, rgba(255,255,255,.00), rgba(255,255,255,.03), rgba(255,255,255,.00));
+    }
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      position:relative;
+    }
+    .step{
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 18px 16px;
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .step::before{
+      content:"";
+      position:absolute; inset:auto -120px -140px auto;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(255,255,255,.05), transparent 65%);
+      pointer-events:none;
+    }
+    .step .n{
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      background: var(--btnGrad);
+      color:#111522;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .step h3{ font-size: 14px; margin-bottom: 6px; }
+    .step p{ font-size: 12px; color: var(--muted2); line-height:1.45; }
+
+    /* Arrow line behind cards */
+    .steps::after{
+      content:"";
+      position:absolute;
+      left: 8%;
+      right: 8%;
+      top: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(242,214,127,.45), transparent);
+      opacity:.7;
+      pointer-events:none;
+    }
+    .step:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      right:-10px; top: 28px;
+      width: 18px; height: 18px;
+      border-top: 2px solid rgba(242,214,127,.55);
+      border-right: 2px solid rgba(242,214,127,.55);
+      transform: rotate(45deg);
+      filter: drop-shadow(0 10px 20px rgba(200,155,60,.20));
+    }
+
+    /* =========================
+       CASES
+    ========================== */
+    .cases{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    }
+
+    .cases-toolbar{
+      display:flex;
+      gap: 12px;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom: 18px;
+      flex-wrap:wrap;
+    }
+    .searchWrap{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex: 1;
+      min-width: 260px;
+    }
+    .searchWrap .field{ width: 100%; }
+    .pillRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.9);
+      font-size: 12px;
+      cursor:pointer;
+      transition: var(--ease);
+      user-select:none;
+    }
+    .pill:hover{ border-color: rgba(255,255,255,.30); transform: translateY(-1px); }
+    .pill.active{
+      background: rgba(242,214,127,.16);
+      border-color: rgba(242,214,127,.55);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: 18px;
+      overflow:hidden;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0,0,0,.22);
+    }
+    .card .img{
+      height: 150px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.62)),
+        url("assets/img/hero-car.jpg") center/cover no-repeat;
+      position:relative;
+    }
+    .card .tag{
+      position:absolute;
+      top: 10px; left: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(7,12,24,.72);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 11px;
+      color: rgba(255,255,255,.88);
+      backdrop-filter: blur(10px);
+    }
+    .card .body{
+      padding: 14px 14px 16px;
+    }
+    .model{
+      font-size: 13px;
+      color: rgba(255,255,255,.92);
+      font-weight:800;
+      line-height:1.35;
+      margin-bottom: 8px;
+    }
+    .metaRow{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,.62);
+      margin-bottom: 10px;
+    }
+    .priceRow{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:10px;
+      margin-top: 6px;
+    }
+    .priceRow .mut{
+      color: rgba(255,255,255,.55);
+      font-weight:700;
+      font-size: 12px;
+      text-decoration: line-through;
+    }
+    .priceRow .big{
+      color: rgba(242,214,127,.95);
+      letter-spacing:.2px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .card .ctaRow{
+      display:flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .card .ctaRow .btn{
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      width: 100%;
+    }
+
+    /* =========================
+       WHAT INCLUDED / GUARANTEES
+    ========================== */
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    .panel{
+      border-radius: 22px;
+      background:
+        radial-gradient(900px 300px at 30% 0%, rgba(242,214,127,.14) 0%, transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-180px auto auto -220px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(255,255,255,.06), transparent 65%);
+      pointer-events:none;
+    }
+    .panel h3{
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing:.35px;
+      margin-bottom: 10px;
+      position:relative;
+      z-index:2;
+    }
+    .panel p{
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.55;
+      position:relative;
+      z-index:2;
+    }
+    .list{
+      margin-top: 12px;
+      display:grid;
+      gap: 10px;
+      position:relative;
+      z-index:2;
+    }
+    .li{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      color: rgba(255,255,255,.88);
+      font-size: 13px;
+      line-height:1.45;
+    }
+    .li .b{
+      width: 22px; height: 22px;
+      border-radius: 999px;
+      background: rgba(242,214,127,.18);
+      border: 1px solid rgba(242,214,127,.45);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      color: rgba(242,214,127,.95);
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    /* =========================
+       CALCULATOR
+    ========================== */
+    .calc{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    .calc .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .calc .result{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .calc .result .big{
+      font-weight: 950;
+      font-size: 28px;
+      color: rgba(242,214,127,.95);
+      letter-spacing:.3px;
+      margin: 10px 0 6px;
+    }
+    .calc .result .small{
+      color: var(--muted2);
+      font-size: 12px;
+      line-height:1.45;
+    }
+    .calc .actions{
+      display:flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap:wrap;
+    }
+    .calc .actions .btn{ padding: 12px 14px; font-size: 12px; }
+
+    /* =========================
+       TESTIMONIALS
+    ========================== */
+    .testimonials{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .quote{
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .quote::before{
+      content:"";
+      position:absolute;
+      right:-80px; top:-80px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(242,214,127,.16), transparent 65%);
+      pointer-events:none;
+      filter: blur(2px);
+    }
+    .quote .txt{
+      color: rgba(255,255,255,.85);
+      font-size: 13px;
+      line-height:1.55;
+      margin-bottom: 12px;
+      position:relative;
+      z-index:2;
+    }
+    .quote .who{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      position:relative;
+      z-index:2;
+    }
+    .quote .name{
+      font-weight:900;
+      font-size: 12px;
+      color: rgba(255,255,255,.92);
+    }
+    .quote .meta{
+      font-size: 11px;
+      color: rgba(255,255,255,.60);
+    }
+
+    /* =========================
+       FAQ (accordion)
+    ========================== */
+    .faq{
+      max-width: 920px;
+      margin: 0 auto;
+      display:grid;
+      gap: 12px;
+    }
+    .faq-item{
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+    .faq-q{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 12px;
+      padding: 16px 16px;
+      cursor:pointer;
+      background: transparent;
+      border:none;
+      color:#fff;
+      font-weight: 900;
+      text-align:left;
+      font-size: 13px;
+    }
+    .faq-q .chev{
+      width: 22px; height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      display:flex; align-items:center; justify-content:center;
+      color: rgba(242,214,127,.9);
+      flex: 0 0 auto;
+      transition: var(--ease);
+    }
+    .faq-a{
+      max-height: 0;
+      overflow:hidden;
+      transition: max-height var(--ease2);
+      padding: 0 16px;
+    }
+    .faq-a p{
+      padding: 0 0 16px;
+      color: var(--muted2);
+      line-height:1.6;
+      font-size: 13px;
+    }
+    .faq-item.open .faq-a{ max-height: 240px; }
+    .faq-item.open .chev{ transform: rotate(180deg); }
+
+    /* =========================
+       CTA (bottom)
+    ========================== */
+    .cta2{
+      padding: 72px 0 86px;
+      position:relative;
+      overflow:hidden;
+    }
+    .cta2 .panelWrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .cta2-box{
+      border-radius: 24px;
+      background:
+        radial-gradient(900px 300px at 30% 0%, rgba(242,214,127,.18) 0%, transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns: 1fr auto;
+      align-items:center;
+      gap: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .cta2-box::before{
+      content:"";
+      position:absolute; inset:auto -220px -260px auto;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(255,255,255,.06), transparent 65%);
+      pointer-events:none;
+    }
+    .cta2 h3{
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing:.4px;
+      margin-bottom: 6px;
+      position:relative;
+      z-index:2;
+    }
+    .cta2 p{
+      color: var(--muted);
+      font-size: 13px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* =========================
+       Footer
+    ========================== */
+    footer{
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.78);
+      position:relative;
+    }
+    .footer-row{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .phone{
+      font-weight:950;
+      letter-spacing:.8px;
+      font-size: 18px;
+      color: rgba(255,255,255,.92);
+    }
+
+    /* =========================
+       Responsive
+    ========================== */
+    @media (max-width: 1100px){
+      .why-row{ grid-template-columns: repeat(3, 1fr); }
+      .steps{ grid-template-columns: repeat(2, 1fr); }
+      .cards{ grid-template-columns: repeat(2, 1fr); }
+      .grid2{ grid-template-columns: 1fr; }
+      .calc{ grid-template-columns: 1fr; }
+      .testimonials{ grid-template-columns: 1fr; }
+      .steps::after{ display:none; }
+      .step:not(:last-child)::after{ display:none; }
+      .why-item:not(:last-child)::after{ display:none; }
+    }
+
+    @media (max-width: 860px){
+      .hero-grid{ grid-template-columns: 1fr; gap: 22px; }
+      .hero-title{ font-size: 36px; }
+      .brand-badge img{ width: 240px; }
+      .lead-form{ flex-direction: column; }
+      .btn{ width: 100%; }
+      .socials{ justify-content:flex-start; }
+    }
+
+    @media (max-width: 560px){
+      header.hero{ min-height: unset; padding-bottom: 34px; }
+      .hero-title{ font-size: 30px; }
+      .section-title{ font-size: 26px; }
+      .why-row{ grid-template-columns: repeat(2, 1fr); }
+      .steps{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr; }
+      .cta2-box{ grid-template-columns: 1fr; }
+      .lang button{ padding: 7px 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       HERO
+  ========================== -->
+  <header class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-topbar">
+        <div></div>
+        <div class="lang" aria-label="Language switch">
+          <button data-lang="ka">KA</button>
+          <button data-lang="ru" class="active">RU</button>
+          <button data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- LEFT -->
+        <div>
+          <div class="brand">
+            <div class="brand-badge">
+              <img src="assets/img/logo.png" alt="Atlantic Auto Import logo" />
+            </div>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_title">АВТО ИЗ США<br>ПОД КЛЮЧ В ГРУЗИИ</h1>
+
+          <div class="hero-bullets" data-i18n="hero_list">
+            Подбор • Аукционы Copart / IAAI<br>
+            Фиксированная цена • VIN-проверка<br>
+            Контроль на каждом этапе
+          </div>
+
+          <div class="hero-usp">
+            <div class="chip"><span class="dot"></span><span data-i18n="chip_1">Расчет за 10 минут</span></div>
+            <div class="chip"><span class="dot"></span><span data-i18n="chip_2">Отчет по VIN и фото</span></div>
+            <div class="chip"><span class="dot"></span><span data-i18n="chip_3">Договор и фиксация этапов</span></div>
+            <div class="chip"><span class="dot"></span><span data-i18n="chip_4">Сопровождение до выдачи</span></div>
+          </div>
+
+          <div class="lead-form" role="form" aria-label="Lead form">
+            <div class="field">
+              <div class="prefix">+995</div>
+              <input id="phone" type="tel" inputmode="tel" placeholder="Ваш номер" />
+            </div>
+            <button class="btn" id="calcBtn" type="button" data-i18n="btn_calc">РАССЧИТАТЬ СТОИМОСТЬ</button>
+          </div>
+
+          <div class="form-note" data-i18n="hero_note">Бесплатный расчет за 10 минут</div>
+
+          <div class="trustbar" aria-label="Trust highlights">
+            <div class="trust"><div class="ic">✓</div><div data-i18n="trust_1">Прозрачная смета</div></div>
+            <div class="trust"><div class="ic">✓</div><div data-i18n="trust_2">Проверка истории</div></div>
+            <div class="trust"><div class="ic">✓</div><div data-i18n="trust_3">Контроль логистики</div></div>
+            <div class="trust"><div class="ic">✓</div><div data-i18n="trust_4">Фикс цена “под ключ”</div></div>
+          </div>
+
+          <!-- SOCIAL ICONS -->
+          <div class="socials" aria-label="Social links">
+            <!-- Telegram -->
+            <a id="tgLink" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M20.9 4.5 2.8 11.6c-.8.3-.8 1.4.1 1.7l4.6 1.5 1.7 5.2c.3.9 1.4 1 1.8.2l2.6-4.1 5 3.7c.7.5 1.7.1 1.9-.8l3-14.2c.2-.9-.6-1.6-1.6-1.3Z" fill="white"/>
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a id="igLink" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Z" stroke="white" stroke-width="1.6"/>
+                <path d="M12 16.2A4.2 4.2 0 1 0 12 7.8a4.2 4.2 0 0 0 0 8.4Z" stroke="white" stroke-width="1.6"/>
+                <path d="M17.3 6.9h.01" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a id="ttLink" href="#" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14 3v9.2a3.8 3.8 0 1 1-3.1-3.7V6.3c-3.3-.4-6.2 2.2-6.2 5.6A6.1 6.1 0 0 0 10.8 18c3.4 0 6.2-2.7 6.2-6.1V7.7c1.2.8 2.6 1.2 4 1.2V6.2c-2.2 0-4-1.8-4-3.2H14Z" fill="white"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a id="fbLink" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v3H7v3h3v6h3v-6h3l1-3h-4v-3c0-.6.4-1 1-1Z" fill="white"/>
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a id="waLink" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M20 11.6a8 8 0 0 1-11.6 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z" stroke="white" stroke-width="1.6"/>
+                <path d="M9.3 8.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.5s1 2.9 1.1 3.1c.1.2 2 3.3 5 4.5 2.5 1 3 .8 3.6.7.5-.1 1.6-.6 1.8-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.8-.9c-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1.1-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2.1-.3 0-.5l-.8-2Z" fill="white"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="hero-right">
+          <h3 data-i18n="hero_right_title">Быстрый старт</h3>
+          <p data-i18n="hero_right_p">
+            Оставьте номер — мы уточним бюджет, желаемую модель и сроки, затем пришлём варианты с аукционов и расчёт “под ключ”.
+          </p>
+
+          <div class="hero-kpis">
+            <div class="kpi">
+              <div class="v" data-i18n="kpi_1_v">Copart / IAAI</div>
+              <div class="t" data-i18n="kpi_1_t">Подбор лотов и проверка истории</div>
+            </div>
+            <div class="kpi">
+              <div class="v" data-i18n="kpi_2_v">30–45 дней</div>
+              <div class="t" data-i18n="kpi_2_t">Средний срок доставки до Грузии</div>
+            </div>
+            <div class="kpi">
+              <div class="v" data-i18n="kpi_3_v">Фикс. смета</div>
+              <div class="t" data-i18n="kpi_3_t">План расходов и этапов до выдачи</div>
+            </div>
+            <div class="kpi">
+              <div class="v" data-i18n="kpi_4_v">VIN + Фото</div>
+              <div class="t" data-i18n="kpi_4_t">Отчёт до покупки и после</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn secondary" type="button" id="scrollCasesBtn" data-i18n="hero_right_btn1">Смотреть кейсы</button>
+            <button class="btn" type="button" id="scrollCalcBtn" data-i18n="hero_right_btn2">Калькулятор</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       WHY
+  ========================== -->
+  <section class="section why" id="why">
+    <div class="container">
+      <h2 class="section-title" data-i18n="why_title">ПОЧЕМУ ATLANTIC AUTO?</h2>
+      <div class="subTitle" data-i18n="why_sub">
+        Вы получаете понятный процесс, прозрачные цифры и контроль. Наша задача — безопасно привести авто из США и выдать вам результат без сюрпризов.
+      </div>
+
+      <div class="why-row" id="whyRow">
+        <!-- Filled by JS from i18n data -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       PROCESS
+  ========================== -->
+  <section class="section process" id="process">
+    <div class="container">
+      <h2 class="section-title" data-i18n="proc_title">КАК МЫ РАБОТАЕМ</h2>
+      <div class="subTitle" data-i18n="proc_sub">
+        Простая логика: заявка → подбор → выкуп → доставка/таможня → подготовка → выдача. На каждом шаге вы получаете отчёт и подтверждение.
+      </div>
+
+      <div class="steps" id="stepsRow">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       CASES
+  ========================== -->
+  <section class="section cases" id="cases">
+    <div class="container">
+      <h2 class="section-title" data-i18n="cases_title">НАШИ ПРИМЕРЫ ИЗ США</h2>
+      <div class="subTitle" data-i18n="cases_sub">
+        Примеры смет “под ключ”. Итог зависит от лота, повреждений, доставки и курса. Мы заранее согласуем бюджет и риски.
+      </div>
+
+      <div class="cases-toolbar">
+        <div class="searchWrap">
+          <div class="field">
+            <input id="caseSearch" type="text" placeholder="Поиск: Camry, RAV4, BMW..." data-i18n-ph="cases_search_ph">
+          </div>
+        </div>
+        <div class="pillRow" id="caseFilters"></div>
+      </div>
+
+      <div class="cards" id="casesGrid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       INCLUDED + GUARANTEES
+  ========================== -->
+  <section class="section" id="included">
+    <div class="container">
+      <h2 class="section-title" data-i18n="inc_title">ЧТО ВХОДИТ “ПОД КЛЮЧ”</h2>
+      <div class="subTitle" data-i18n="inc_sub">
+        Мы фиксируем этапы и ответственность. Вы понимаете, за что платите, и что получаете на выходе.
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h3 data-i18n="inc_left_title">Включено в работу</h3>
+          <p data-i18n="inc_left_p">Подбор, проверка, выкуп, логистика, таможня, подготовка к выдаче — с отчётностью и подтверждениями.</p>
+          <div class="list" id="incList"></div>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="gar_title">Гарантии и контроль</h3>
+          <p data-i18n="gar_p">Наша задача — убрать неопределённость. Поэтому мы заранее согласуем бюджет, риски и варианты.</p>
+          <div class="list" id="garList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       CALCULATOR
+  ========================== -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <h2 class="section-title" data-i18n="calc_title">КАЛЬКУЛЯТОР ОЦЕНКИ</h2>
+      <div class="subTitle" data-i18n="calc_sub">
+        Быстрая оценка по ключевым параметрам. Это не финальная смета — точность зависит от лота и состояния. Для точной сметы оставьте номер.
+      </div>
+
+      <div class="calc">
+        <div class="panel">
+          <h3 data-i18n="calc_left_title">Параметры авто</h3>
+
+          <div class="row">
+            <div class="field">
+              <select id="calcType">
+                <option value="sedan" data-i18n="calc_type_sedan">Седан</option>
+                <option value="suv" data-i18n="calc_type_suv">SUV / Crossover</option>
+                <option value="lux" data-i18n="calc_type_lux">Премиум</option>
+                <option value="ev" data-i18n="calc_type_ev">Электро</option>
+              </select>
+            </div>
+            <div class="field">
+              <select id="calcDamage">
+                <option value="light" data-i18n="calc_dmg_light">Лёгкие повреждения</option>
+                <option value="mid" data-i18n="calc_dmg_mid">Средние повреждения</option>
+                <option value="heavy" data-i18n="calc_dmg_heavy">Серьёзные повреждения</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <input id="calcBid" type="number" min="0" placeholder="Bid / Цена лота, $">
+            </div>
+            <div class="field">
+              <input id="calcBudget" type="number" min="0" placeholder="Ваш бюджет “под ключ”, $">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <select id="calcCity">
+                <option value="tbilisi" data-i18n="calc_city_tbilisi">Тбилиси</option>
+                <option value="batumi" data-i18n="calc_city_batumi">Батуми</option>
+                <option value="kutaisi" data-i18n="calc_city_kutaisi">Кутаиси</option>
+              </select>
+            </div>
+            <div class="field">
+              <input id="calcPhone" type="tel" placeholder="Номер для расчёта (опционально)">
+            </div>
+          </div>
+
+          <div class="calc actions">
+            <button class="btn secondary" id="calcReset" type="button" data-i18n="calc_reset">Сброс</button>
+            <button class="btn" id="calcCompute" type="button" data-i18n="calc_compute">Посчитать</button>
+            <button class="btn" id="calcSendWA" type="button" data-i18n="calc_send">Отправить в WhatsApp</button>
+          </div>
+
+          <div class="form-note" data-i18n="calc_note">
+            Мы можем сделать точный расчёт, если вы отправите VIN/ссылку на лот. Это бесплатно.
+          </div>
+        </div>
+
+        <div class="result">
+          <div style="font-weight:900; text-transform:uppercase; letter-spacing:.35px;" data-i18n="calc_res_title">
+            Оценка “под ключ”
+          </div>
+          <div class="big" id="calcTotal">$ —</div>
+          <div class="small" id="calcBreakdown" data-i18n="calc_res_hint">
+            Заполните параметры и нажмите “Посчитать”.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TESTIMONIALS
+  ========================== -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2 class="section-title" data-i18n="rev_title">ОТЗЫВЫ</h2>
+      <div class="subTitle" data-i18n="rev_sub">
+        Мы строим доверие на прозрачности: отчёты, фото, фиксация этапов и понятные цифры.
+      </div>
+
+      <div class="testimonials" id="testimonialsGrid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FAQ
+  ========================== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section-title" data-i18n="faq_title">ЧАСТЫЕ ВОПРОСЫ</h2>
+      <div class="subTitle" data-i18n="faq_sub">
+        Ответы на базовые вопросы. Если у вас нестандартный кейс — напишите, мы уточним.
+      </div>
+
+      <div class="faq" id="faqList">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       BOTTOM CTA
+  ========================== -->
+  <section class="cta2" id="cta">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="panelWrap">
+      <div class="cta2-box">
+        <div>
+          <h3 data-i18n="cta_title">РАССЧИТАЙТЕ СТОИМОСТЬ АВТО ИЗ США В ГРУЗИЮ</h3>
+          <p data-i18n="cta_sub">Оставьте номер — отправим расчёт и варианты под ваш бюджет.</p>
+        </div>
+        <button class="btn" type="button" id="ctaBtn" data-i18n="cta_btn">РАССЧИТАТЬ СТОИМОСТЬ</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-row">
+      <div class="phone" id="footerPhone">+995 555 55 55 55</div>
+      <div id="footerCopy">© Atlantic Auto Import</div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       CONFIG — CHANGE THESE
+    ========================================================= */
+    const COMPANY_PHONE_E164 = "995555555555"; // your number without "+"
+    const DISPLAY_PHONE = "+995 555 55 55 55"; // pretty format for footer
+    const COMPANY_NAME = "Atlantic Auto Import";
+
+    const SOCIALS = {
+      telegram: "https://t.me/yourtelegram",
+      instagram: "https://instagram.com/",
+      tiktok: "https://tiktok.com/",
+      facebook: "https://facebook.com/",
+      whatsapp: (msg) => `https://wa.me/${COMPANY_PHONE_E164}?text=${encodeURIComponent(msg)}`
+    };
+
+    /* =========================================================
+       i18n dictionary (RU / EN / KA)
+       - Use data-i18n for innerHTML
+       - Use data-i18n-ph for placeholders
+    ========================================================= */
+    const i18n = {
+      ru: {
+        hero_title: "АВТО ИЗ США<br>ПОД КЛЮЧ В ГРУЗИИ",
+        hero_list: "Подбор • Аукционы Copart / IAAI<br>Фиксированная цена • VIN-проверка<br>Контроль на каждом этапе",
+        chip_1: "Расчет за 10 минут",
+        chip_2: "Отчет по VIN и фото",
+        chip_3: "Договор и фиксация этапов",
+        chip_4: "Сопровождение до выдачи",
+        btn_calc: "РАССЧИТАТЬ СТОИМОСТЬ",
+        hero_note: "Бесплатный расчет за 10 минут",
+        trust_1: "Прозрачная смета",
+        trust_2: "Проверка истории",
+        trust_3: "Контроль логистики",
+        trust_4: "Фикс цена “под ключ”",
+        hero_right_title: "Быстрый старт",
+        hero_right_p: "Оставьте номер — мы уточним бюджет, желаемую модель и сроки, затем пришлём варианты с аукционов и расчёт “под ключ”.",
+        hero_right_btn1: "Смотреть кейсы",
+        hero_right_btn2: "Калькулятор",
+        kpi_1_v: "Copart / IAAI",
+        kpi_1_t: "Подбор лотов и проверка истории",
+        kpi_2_v: "30–45 дней",
+        kpi_2_t: "Средний срок доставки до Грузии",
+        kpi_3_v: "Фикс. смета",
+        kpi_3_t: "План расходов и этапов до выдачи",
+        kpi_4_v: "VIN + Фото",
+        kpi_4_t: "Отчёт до покупки и после",
+
+        why_title: "ПОЧЕМУ ATLANTIC AUTO?",
+        why_sub: "Вы получаете понятный процесс, прозрачные цифры и контроль. Наша задача — безопасно привести авто из США и выдать вам результат без сюрпризов.",
+        why_items: [
+          { icon: "✓", t: "Прозрачность", d: "Чёткая смета, фиксация этапов, отчётность по ходу сделки." },
+          { icon: "$", t: "Фиксированная цена", d: "Согласуем “под ключ” заранее — без скрытых доплат." },
+          { icon: "VIN", t: "История и VIN", d: "Carfax/AutoCheck, фото с аукциона, анализ рисков." },
+          { icon: "US", t: "Партнёры в США", d: "Оперативный выкуп лота и контроль до отправки." },
+          { icon: "★", t: "Доведение до результата", d: "Таможня, сервис, подготовка — выдача клиенту в Грузии." },
+        ],
+
+        proc_title: "КАК МЫ РАБОТАЕМ",
+        proc_sub: "Простая логика: заявка → подбор → выкуп → доставка/таможня → подготовка → выдача. На каждом шаге вы получаете отчёт и подтверждение.",
+        proc_steps: [
+          { t: "Заявка", d: "Уточняем бюджет, пожелания, сроки. Фиксируем критерии." },
+          { t: "Подбор", d: "Подбираем лоты на Copart/IAAI, проверяем историю и риски." },
+          { t: "Выкуп", d: "Покупаем лот, подтверждаем документы, готовим к отправке." },
+          { t: "Доставка и таможня", d: "Логистика до порта, доставка в Грузию, растаможка." },
+        ],
+
+        cases_title: "НАШИ ПРИМЕРЫ ИЗ США",
+        cases_sub: "Примеры смет “под ключ”. Итог зависит от лота, повреждений, доставки и курса. Мы заранее согласуем бюджет и риски.",
+        cases_search_ph: "Поиск: Camry, RAV4, BMW...",
+        filters: ["Все", "Эконом", "Средний", "Премиум", "Электро"],
+        case_btn1: "Запросить расчёт",
+        case_btn2: "Написать в WhatsApp",
+
+        inc_title: "ЧТО ВХОДИТ “ПОД КЛЮЧ”",
+        inc_sub: "Мы фиксируем этапы и ответственность. Вы понимаете, за что платите, и что получаете на выходе.",
+        inc_left_title: "Включено в работу",
+        inc_left_p: "Подбор, проверка, выкуп, логистика, таможня, подготовка к выдаче — с отчётностью и подтверждениями.",
+        inc_list: [
+          "Подбор лотов под бюджет и требования",
+          "VIN-проверка, отчёт по истории и рискам",
+          "Выкуп на аукционе и контроль документов",
+          "Логистика до порта и морская доставка",
+          "Растаможка и оформление в Грузии",
+          "Сопровождение до выдачи клиенту"
+        ],
+        gar_title: "Гарантии и контроль",
+        gar_p: "Наша задача — убрать неопределённость. Поэтому мы заранее согласуем бюджет, риски и варианты.",
+        gar_list: [
+          "Фиксация критериев и бюджета до выкупа",
+          "Отчётность по этапам и подтверждения оплат",
+          "Фото/видео-контроль (при доступности у перевозчика/сервиса)",
+          "Согласование ремонта и расходов до начала работ",
+          "Финальная проверка перед выдачей"
+        ],
+
+        calc_title: "КАЛЬКУЛЯТОР ОЦЕНКИ",
+        calc_sub: "Быстрая оценка по ключевым параметрам. Это не финальная смета — точность зависит от лота и состояния. Для точной сметы оставьте номер.",
+        calc_left_title: "Параметры авто",
+        calc_type_sedan: "Седан",
+        calc_type_suv: "SUV / Crossover",
+        calc_type_lux: "Премиум",
+        calc_type_ev: "Электро",
+        calc_dmg_light: "Лёгкие повреждения",
+        calc_dmg_mid: "Средние повреждения",
+        calc_dmg_heavy: "Серьёзные повреждения",
+        calc_city_tbilisi: "Тбилиси",
+        calc_city_batumi: "Батуми",
+        calc_city_kutaisi: "Кутаиси",
+        calc_reset: "Сброс",
+        calc_compute: "Посчитать",
+        calc_send: "Отправить в WhatsApp",
+        calc_note: "Мы можем сделать точный расчёт, если вы отправите VIN/ссылку на лот. Это бесплатно.",
+        calc_res_title: "Оценка “под ключ”",
+        calc_res_hint: "Заполните параметры и нажмите “Посчитать”.",
+
+        rev_title: "ОТЗЫВЫ",
+        rev_sub: "Мы строим доверие на прозрачности: отчёты, фото, фиксация этапов и понятные цифры.",
+        testimonials: [
+          { txt: "Подобрали лот под бюджет, объяснили риски, всё по этапам. Итоговая сумма совпала с расчётом.", name: "Клиент", meta: "Батуми" },
+          { txt: "Понравился контроль: присылали отчёты, подтверждения, фото. Без нервов.", name: "Клиент", meta: "Тбилиси" },
+          { txt: "Доставка и растаможка прошли спокойно. Команда всегда на связи.", name: "Клиент", meta: "Кутаиси" },
+        ],
+
+        faq_title: "ЧАСТЫЕ ВОПРОСЫ",
+        faq_sub: "Ответы на базовые вопросы. Если у вас нестандартный кейс — напишите, мы уточним.",
+        faq: [
+          { q: "Сколько занимает доставка из США в Грузию?", a: "Обычно 30–45 дней, зависит от порта, перевозчика и сезона." },
+          { q: "Можно ли заранее понять конечную цену “под ключ”?", a: "Да. Мы составляем смету до выкупа и фиксируем ключевые статьи расходов." },
+          { q: "Как вы проверяете авто перед покупкой?", a: "Проверяем историю (VIN), анализируем фото/описание аукциона, оцениваем риски и прогноз ремонта." },
+          { q: "Какие аукционы вы используете?", a: "В основном Copart и IAAI, подбираем подходящие лоты под бюджет." },
+          { q: "Что нужно от меня для точного расчёта?", a: "Бюджет, желаемая модель/год, и если есть — VIN или ссылка на лот." },
+          { q: "Можно ли заказать авто под бизнес (такси/доставка)?", a: "Да, подбираем под требования по надежности, расходу, обслуживанию и бюджету." },
+        ],
+
+        cta_title: "РАССЧИТАЙТЕ СТОИМОСТЬ АВТО ИЗ США В ГРУЗИЮ",
+        cta_sub: "Оставьте номер — отправим расчёт и варианты под ваш бюджет.",
+        cta_btn: "РАССЧИТАТЬ СТОИМОСТЬ",
+
+        alert_need_phone: "Введите номер телефона.",
+        alert_lead_ok: "Готово. Сейчас откроем WhatsApp для отправки заявки.",
+        wa_lead_msg_title: "Заявка на расчёт авто из США",
+        wa_lead_msg_body: "Здравствуйте! Хочу расчёт авто из США “под ключ”.",
+        wa_lead_msg_phone: "Мой номер:",
+        wa_lead_msg_budget: "Бюджет:",
+        wa_lead_msg_model: "Модель/пожелания:",
+        wa_lead_msg_city: "Город получения:",
+        wa_lead_msg_calc: "Оценка калькулятора:",
+      },
+
+      en: {
+        hero_title: "CARS FROM THE USA<br>TURNKEY IN GEORGIA",
+        hero_list: "Selection • Copart / IAAI auctions<br>Fixed price • VIN check<br>Control at every step",
+        chip_1: "Estimate in 10 minutes",
+        chip_2: "VIN + photo report",
+        chip_3: "Contract and milestones",
+        chip_4: "Support until delivery",
+        btn_calc: "CALCULATE PRICE",
+        hero_note: "Free estimate in 10 minutes",
+        trust_1: "Transparent estimate",
+        trust_2: "History check",
+        trust_3: "Logistics control",
+        trust_4: "Fixed turnkey price",
+        hero_right_title: "Quick start",
+        hero_right_p: "Leave your number — we’ll confirm budget, model and timing, then send auction options and a turnkey estimate.",
+        hero_right_btn1: "View cases",
+        hero_right_btn2: "Calculator",
+        kpi_1_v: "Copart / IAAI",
+        kpi_1_t: "Lot selection and history check",
+        kpi_2_v: "30–45 days",
+        kpi_2_t: "Typical delivery time to Georgia",
+        kpi_3_v: "Fixed estimate",
+        kpi_3_t: "Cost plan and milestones",
+        kpi_4_v: "VIN + Photos",
+        kpi_4_t: "Report before purchase and after",
+
+        why_title: "WHY ATLANTIC AUTO?",
+        why_sub: "Clear process, transparent numbers, and control. We safely bring a car from the USA and deliver the result without surprises.",
+        why_items: [
+          { icon: "✓", t: "Transparency", d: "Clear estimate, milestones, reporting during the deal." },
+          { icon: "$", t: "Fixed turnkey price", d: "We agree costs upfront — no hidden fees." },
+          { icon: "VIN", t: "VIN & history", d: "Carfax/AutoCheck, auction photos, risk analysis." },
+          { icon: "US", t: "US partners", d: "Fast purchase and control before shipping." },
+          { icon: "★", t: "Result-focused", d: "Customs, service, preparation — delivery in Georgia." },
+        ],
+
+        proc_title: "HOW WE WORK",
+        proc_sub: "Simple flow: request → selection → purchase → shipping/customs → preparation → delivery. You receive updates at every step.",
+        proc_steps: [
+          { t: "Request", d: "We confirm budget, preferences and timeline. Fix the criteria." },
+          { t: "Selection", d: "We select Copart/IAAI lots, check history and risks." },
+          { t: "Purchase", d: "We buy the lot, confirm documents, prepare shipping." },
+          { t: "Shipping & customs", d: "Logistics to port, delivery to Georgia, customs clearance." },
+        ],
+
+        cases_title: "OUR US EXAMPLES",
+        cases_sub: "Turnkey examples. Final cost depends on lot, damages, shipping and exchange rate. We confirm budget and risks upfront.",
+        cases_search_ph: "Search: Camry, RAV4, BMW...",
+        filters: ["All", "Budget", "Mid", "Premium", "EV"],
+        case_btn1: "Request estimate",
+        case_btn2: "WhatsApp",
+
+        inc_title: "WHAT’S INCLUDED TURNKEY",
+        inc_sub: "We fix milestones and responsibilities. You know what you pay for and what you get.",
+        inc_left_title: "Included",
+        inc_left_p: "Selection, checks, purchase, logistics, customs, prep — with updates and confirmations.",
+        inc_list: [
+          "Lot selection within your budget",
+          "VIN/history report and risk assessment",
+          "Auction purchase and document control",
+          "Port logistics and ocean shipping",
+          "Customs clearance in Georgia",
+          "Support until delivery"
+        ],
+        gar_title: "Guarantees & control",
+        gar_p: "We remove uncertainty by confirming budget, risks and options upfront.",
+        gar_list: [
+          "Budget & criteria confirmed before purchase",
+          "Milestone reporting and payment confirmations",
+          "Photo/video checks (when available)",
+          "Repair scope and costs confirmed before work",
+          "Final check before handover"
+        ],
+
+        calc_title: "QUICK ESTIMATE CALCULATOR",
+        calc_sub: "Fast estimate using key parameters. Not a final invoice — exact cost depends on the specific lot. Leave your number for a precise quote.",
+        calc_left_title: "Car parameters",
+        calc_type_sedan: "Sedan",
+        calc_type_suv: "SUV / Crossover",
+        calc_type_lux: "Premium",
+        calc_type_ev: "Electric",
+        calc_dmg_light: "Light damage",
+        calc_dmg_mid: "Medium damage",
+        calc_dmg_heavy: "Heavy damage",
+        calc_city_tbilisi: "Tbilisi",
+        calc_city_batumi: "Batumi",
+        calc_city_kutaisi: "Kutaisi",
+        calc_reset: "Reset",
+        calc_compute: "Calculate",
+        calc_send: "Send to WhatsApp",
+        calc_note: "We can do a precise quote if you send VIN or a lot link. Free.",
+        calc_res_title: "Turnkey estimate",
+        calc_res_hint: "Fill parameters and press “Calculate”.",
+
+        rev_title: "REVIEWS",
+        rev_sub: "We build trust through transparency: reports, photos, milestones and clear numbers.",
+        testimonials: [
+          { txt: "They selected a lot within budget, explained risks, and kept the process clear. Final number matched the estimate.", name: "Client", meta: "Batumi" },
+          { txt: "Strong control: updates, confirmations and photos. Smooth experience.", name: "Client", meta: "Tbilisi" },
+          { txt: "Shipping and customs were handled calmly. Team stayed in touch.", name: "Client", meta: "Kutaisi" },
+        ],
+
+        faq_title: "FAQ",
+        faq_sub: "Answers to common questions. If your case is special, message us.",
+        faq: [
+          { q: "How long does shipping to Georgia take?", a: "Typically 30–45 days, depending on port, carrier and season." },
+          { q: "Can we know the final turnkey price upfront?", a: "Yes. We prepare a breakdown before purchase and fix key cost items." },
+          { q: "How do you check a car before buying?", a: "VIN/history check, auction photos review, risk and repair estimate." },
+          { q: "Which auctions do you use?", a: "Mostly Copart and IAAI." },
+          { q: "What do you need for a precise quote?", a: "Budget, desired model/year, and ideally VIN or a lot link." },
+          { q: "Can you source cars for business use?", a: "Yes, we can select based on reliability, fuel economy and service costs." },
+        ],
+
+        cta_title: "CALCULATE USA-TO-GEORGIA TURNKEY COST",
+        cta_sub: "Leave your number — we’ll send a quote and suitable options.",
+        cta_btn: "CALCULATE PRICE",
+
+        alert_need_phone: "Please enter your phone number.",
+        alert_lead_ok: "Done. Opening WhatsApp to send your request.",
+        wa_lead_msg_title: "USA car import quote request",
+        wa_lead_msg_body: "Hello! I want a turnkey quote for a car from the USA.",
+        wa_lead_msg_phone: "My phone:",
+        wa_lead_msg_budget: "Budget:",
+        wa_lead_msg_model: "Model/preferences:",
+        wa_lead_msg_city: "Delivery city:",
+        wa_lead_msg_calc: "Calculator estimate:",
+      },
+
+      ka: {
+        hero_title: "ავტომობილები აშშ-დან<br>გასაღებით საქართველოში",
+        hero_list: "შერჩევა • Copart / IAAI აუქციონები<br>ფიქსირებული ფასი • VIN შემოწმება<br>კონტროლი თითოეულ ეტაპზე",
+        chip_1: "ანგარიში 10 წუთში",
+        chip_2: "VIN + ფოტო ანგარიში",
+        chip_3: "კონტრაქტი და ეტაპები",
+        chip_4: "სრული сопровождение",
+        btn_calc: "ფასის გამოთვლა",
+        hero_note: "უფასო გამოთვლა 10 წუთში",
+        trust_1: "გამჭვირვალე სმეტა",
+        trust_2: "ისტორიის შემოწმება",
+        trust_3: "ლოგისტიკის კონტროლი",
+        trust_4: "ფიქსირებული ფასი",
+        hero_right_title: "სწრაფი დაწყება",
+        hero_right_p: "დატოვეთ ნომერი — დავაზუსტებთ ბიუჯეტს, მოდელს და ვადებს, შემდეგ გამოგიგზავნით ვარიანტებს და შეფასებას “გასაღებით”.",
+        hero_right_btn1: "ქეისები",
+        hero_right_btn2: "კალკულატორი",
+        kpi_1_v: "Copart / IAAI",
+        kpi_1_t: "ლოტების შერჩევა და ისტორიის შემოწმება",
+        kpi_2_v: "30–45 დღე",
+        kpi_2_t: "ჩვეულებრივი მიწოდების ვადა",
+        kpi_3_v: "ფიქს. სმეტა",
+        kpi_3_t: "ხარჯების გეგმა და ეტაპები",
+        kpi_4_v: "VIN + ფოტო",
+        kpi_4_t: "ანგარიში ყიდვამდე და შემდეგ",
+
+        why_title: "რატომ ATLANTIC AUTO?",
+        why_sub: "მარტივი პროცესი, გამჭვირვალე ციფრები და კონტროლი. ჩვენ უსაფრთხოდ ჩამოგიყვანთ ავტომობილს აშშ-დან და მოგცემთ შედეგს სიურპრიზების გარეშე.",
+        why_items: [
+          { icon: "✓", t: "გამჭვირვალობა", d: "ცხადი სმეტა, ეტაპები და ანგარიშგება." },
+          { icon: "$", t: "ფიქსირებული ფასი", d: "წინასწარ ვთანხმდებით “გასაღებით” — დამალული ხარჯების გარეშე." },
+          { icon: "VIN", t: "VIN და ისტორია", d: "Carfax/AutoCheck, აუქციონის ფოტოები, რისკების შეფასება." },
+          { icon: "US", t: "პარტნიორები აშშ-ში", d: "სწრაფი შეძენა და კონტროლი გაგზავნამდე." },
+          { icon: "★", t: "შედეგზე ორიენტაცია", d: "განბაჟება, სერვისი, მომზადება — გაცემამდე." },
+        ],
+
+        proc_title: "როგორ ვმუშაობთ",
+        proc_sub: "მარტივი გზა: განაცხადი → შერჩევა → შეძენა → მიწოდება/განბაჟება → მომზადება → გაცემა. ყველა ეტაპზე მიიღებთ ანგარიშს.",
+        proc_steps: [
+          { t: "განაცხადი", d: "ვაზუსტებთ ბიუჯეტს, სურვილებს და ვადებს. ვაფიქსირებთ კრიტერიუმებს." },
+          { t: "შერჩევა", d: "ვირჩევთ ლოტებს Copart/IAAI-ზე, ვამოწმებთ ისტორიას და რისკებს." },
+          { t: "შეძენა", d: "ვყიდულობთ ლოტს, ვამოწმებთ დოკუმენტებს, ვამზადებთ გაგზავნას." },
+          { t: "მიწოდება და განბაჟება", d: "პორტამდე ლოგისტიკა, მიწოდება საქართველოში, განბაჟება." },
+        ],
+
+        cases_title: "ჩვენი მაგალითები აშშ-დან",
+        cases_sub: "“გასაღებით” მაგალითები. საბოლოო ღირებულება დამოკიდებულია ლოტზე, დაზიანებაზე, მიწოდებაზე და კურსზე.",
+        cases_search_ph: "ძიება: Camry, RAV4, BMW...",
+        filters: ["ყველა", "ბიუჯეტი", "საშუალო", "პრემიუმ", "ელექტრო"],
+        case_btn1: "ანგარიშის მოთხოვნა",
+        case_btn2: "WhatsApp",
+
+        inc_title: "რა შედის “გასაღებით”",
+        inc_sub: "ვაფიქსირებთ ეტაპებს და პასუხისმგებლობას. იცით რას იხდით და რას იღებთ.",
+        inc_left_title: "შედის",
+        inc_left_p: "შერჩევა, შემოწმება, შეძენა, ლოგისტიკა, განბაჟება, მომზადება — ანგარიშგებით.",
+        inc_list: [
+          "შერჩევა ბიუჯეტის მიხედვით",
+          "VIN/ისტორიის ანგარიში და რისკები",
+          "აუქციონზე შეძენა და დოკუმენტები",
+          "პორტამდე ლოგისტიკა და გადაზიდვა",
+          "განბაჟება საქართველოში",
+          "სრული сопровождение გაცემამდე"
+        ],
+        gar_title: "გარანტიები და კონტროლი",
+        gar_p: "გაურკვევლობის შემცირება: წინასწარ ვთანხმდებით ბიუჯეტს, რისკებს და ვარიანტებს.",
+        gar_list: [
+          "ბიუჯეტი/კრიტერიუმები ფიქსირდება შეძენამდე",
+          "ეტაპების ანგარიშგება და გადახდების დადასტურება",
+          "ფოტო/ვიდეო კონტროლი (შესაძლებლობის მიხედვით)",
+          "რემონტის მოცულობის შეთანხმება წინასწარ",
+          "ფინალური შემოწმება გაცემამდე"
+        ],
+
+        calc_title: "სწრაფი კალკულატორი",
+        calc_sub: "სწრაფი შეფასება. ზუსტი ღირებულება დამოკიდებულია კონკრეტულ ლოტზე. ზუსტი ანგარიშისთვის დაგვიტოვეთ ნომერი.",
+        calc_left_title: "პარამეტრები",
+        calc_type_sedan: "სედანი",
+        calc_type_suv: "SUV / კროსოვერი",
+        calc_type_lux: "პრემიუმი",
+        calc_type_ev: "ელექტრო",
+        calc_dmg_light: "მსუბუქი დაზიანება",
+        calc_dmg_mid: "საშუალო დაზიანება",
+        calc_dmg_heavy: "მძიმე დაზიანება",
+        calc_city_tbilisi: "თბილისი",
+        calc_city_batumi: "ბათუმი",
+        calc_city_kutaisi: "ქუთაისი",
+        calc_reset: "გასუფთავება",
+        calc_compute: "გამოთვლა",
+        calc_send: "WhatsApp-ზე გაგზავნა",
+        calc_note: "ზუსტი ანგარიშისთვის გამოგვიგზავნეთ VIN ან ლოტის ლინკი — უფასოა.",
+        calc_res_title: "შეფასება “გასაღებით”",
+        calc_res_hint: "შეავსეთ მონაცემები და დააჭირეთ “გამოთვლა”.",
+
+        rev_title: "შეფასებები",
+        rev_sub: "ნდობა — გამჭვირვალობა: ანგარიშები, ფოტოები, ეტაპები და ცხადი ციფრები.",
+        testimonials: [
+          { txt: "ბიუჯეტში მოარგეს ლოტი, ახსნეს რისკები და პროცესი იყო გასაგები. საბოლოო თანხა დაემთხვა.", name: "კლიენტი", meta: "ბათუმი" },
+          { txt: "კონტროლი ძლიერია: შეტყობინებები, დადასტურებები და ფოტოები. მშვიდად წავიდა.", name: "კლიენტი", meta: "თბილისი" },
+          { txt: "მიწოდება და განბაჟება მშვიდად. გუნდი მუდმივად კავშირზე იყო.", name: "კლიენტი", meta: "ქუთაისი" },
+        ],
+
+        faq_title: "ხშირი კითხვები",
+        faq_sub: "პასუხები ძირითად კითხვებზე. თუ განსაკუთრებული შემთხვევაა — მოგვწერეთ.",
+        faq: [
+          { q: "რამდენი დრო სჭირდება მიწოდებას?", a: "ჩვეულებრივ 30–45 დღე, დამოკიდებულია პორტზე და სეზონზე." },
+          { q: "შესაძლებელია წინასწარ ვიცოდეთ საბოლოო ფასი?", a: "დიახ, შეძენამდე ვაკეთებთ დაშლილ სმეტას და ვაფიქსირებთ მთავარ ხარჯებს." },
+          { q: "როგორ ამოწმებთ მანქანას ყიდვამდე?", a: "VIN/ისტორიის შემოწმება, აუქციონის ფოტოები, რისკების შეფასება." },
+          { q: "რომელ აუქციონებს იყენებთ?", a: "ძირითადად Copart და IAAI." },
+          { q: "რა გჭირდებათ ზუსტი ანგარიშისთვის?", a: "ბიუჯეტი, მოდელი/წელი და იდეალურად VIN ან ლოტის ლინკი." },
+          { q: "შესაძლებელია ბიზნესისთვის შერჩევა?", a: "კი, მოთხოვნებზე მორგებით (სანდოობა, ხარჯი, სერვისი)." },
+        ],
+
+        cta_title: "გამოთვალეთ აშშ-დან საქართველოსთვის “გასაღებით”",
+        cta_sub: "დატოვეთ ნომერი — გამოგიგზავნით შეფასებას და ვარიანტებს.",
+        cta_btn: "ფასის გამოთვლა",
+
+        alert_need_phone: "გთხოვთ შეიყვანოთ ტელეფონის ნომერი.",
+        alert_lead_ok: "მზადაა. ვხსნით WhatsApp-ს მოთხოვნის გასაგზავნად.",
+        wa_lead_msg_title: "USA-დან მანქანის შეფასების მოთხოვნა",
+        wa_lead_msg_body: "გამარჯობა! მინდა “გასაღებით” შეფასება აშშ-დან მანქანაზე.",
+        wa_lead_msg_phone: "ჩემი ნომერი:",
+        wa_lead_msg_budget: "ბიუჯეტი:",
+        wa_lead_msg_model: "მოდელი/სურვილები:",
+        wa_lead_msg_city: "ქალაქი:",
+        wa_lead_msg_calc: "კალკულატორის შეფასება:",
+      }
+    };
+
+    /* =========================================================
+       Data (cases) — generated into UI + filtered
+    ========================================================= */
+    const CASES = [
+      // category: budget | mid | premium | ev
+      { cat:"budget", model:"Toyota Camry", year:"2018", tag:"BID: $9,550", old:"$58,900", total:"$8,700", note:"GA, clean title (example)" },
+      { cat:"budget", model:"Toyota Corolla", year:"2019", tag:"IN UTE: $9,220", old:"$45,999", total:"$12,200", note:"NJ, minor damage (example)" },
+      { cat:"mid", model:"Toyota RAV4", year:"2020", tag:"TOTAL: $14,040", old:"$59,999", total:"$11,600", note:"FL, estimate (example)" },
+      { cat:"premium", model:"BMW X5", year:"2017", tag:"TOTAL: $38,250", old:"$68,999", total:"$10,150", note:"CA, estimate (example)" },
+
+      { cat:"budget", model:"Hyundai Elantra", year:"2019", tag:"BID: $4,300", old:"$20,500", total:"$6,900", note:"TX, example" },
+      { cat:"budget", model:"Kia Forte", year:"2018", tag:"BID: $3,900", old:"$18,900", total:"$6,300", note:"IL, example" },
+      { cat:"mid", model:"Honda CR-V", year:"2020", tag:"TOTAL: $12,800", old:"$32,900", total:"$13,900", note:"WA, example" },
+      { cat:"mid", model:"Mazda CX-5", year:"2021", tag:"TOTAL: $13,900", old:"$34,500", total:"$14,600", note:"NY, example" },
+
+      { cat:"premium", model:"Mercedes E-Class", year:"2017", tag:"TOTAL: $26,400", old:"$52,900", total:"$18,900", note:"CA, example" },
+      { cat:"premium", model:"Audi Q7", year:"2018", tag:"TOTAL: $29,100", old:"$58,900", total:"$20,400", note:"NJ, example" },
+      { cat:"ev", model:"Tesla Model 3", year:"2019", tag:"TOTAL: $22,500", old:"$44,900", total:"$19,800", note:"FL, example" },
+      { cat:"ev", model:"Tesla Model Y", year:"2021", tag:"TOTAL: $31,800", old:"$62,000", total:"$28,900", note:"GA, example" },
+
+      { cat:"budget", model:"Nissan Sentra", year:"2018", tag:"BID: $3,600", old:"$16,900", total:"$5,900", note:"PA, example" },
+      { cat:"budget", model:"Ford Fusion", year:"2017", tag:"BID: $3,800", old:"$17,500", total:"$6,200", note:"OH, example" },
+      { cat:"mid", model:"Lexus NX", year:"2018", tag:"TOTAL: $18,900", old:"$39,900", total:"$16,700", note:"CA, example" },
+      { cat:"mid", model:"Toyota Highlander", year:"2019", tag:"TOTAL: $21,300", old:"$45,900", total:"$19,600", note:"TX, example" },
+
+      { cat:"premium", model:"BMW 5 Series", year:"2018", tag:"TOTAL: $22,900", old:"$46,900", total:"$17,900", note:"FL, example" },
+      { cat:"premium", model:"Mercedes GLC", year:"2019", tag:"TOTAL: $25,600", old:"$49,900", total:"$19,900", note:"NJ, example" },
+      { cat:"ev", model:"Nissan Leaf", year:"2019", tag:"TOTAL: $11,900", old:"$21,900", total:"$9,600", note:"WA, example" },
+      { cat:"ev", model:"Chevrolet Bolt", year:"2020", tag:"TOTAL: $13,200", old:"$24,900", total:"$10,900", note:"IL, example" },
+
+      { cat:"mid", model:"Subaru Forester", year:"2020", tag:"TOTAL: $14,500", old:"$31,900", total:"$13,200", note:"PA, example" },
+      { cat:"budget", model:"Volkswagen Jetta", year:"2018", tag:"BID: $4,100", old:"$19,400", total:"$6,700", note:"NY, example" },
+      { cat:"premium", model:"Porsche Macan", year:"2017", tag:"TOTAL: $34,900", old:"$69,000", total:"$26,500", note:"CA, example" },
+      { cat:"mid", model:"Toyota Prius", year:"2020", tag:"TOTAL: $13,900", old:"$27,900", total:"$12,200", note:"FL, example" }
+    ];
+
+    /* =========================================================
+       Helpers
+    ========================================================= */
+    const $ = (q, root=document) => root.querySelector(q);
+    const $$ = (q, root=document) => Array.from(root.querySelectorAll(q));
+
+    function formatMoney(num){
+      if (typeof num !== "number" || !isFinite(num)) return "$ —";
+      const s = Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return "$" + s;
+    }
+
+    function safeText(v){
+      return (v ?? "").toString().trim();
+    }
+
+    function buildWAMessage(lang, payload){
+      const t = i18n[lang];
+      const lines = [
+        `*${t.wa_lead_msg_title}*`,
+        t.wa_lead_msg_body,
+        "",
+        `${t.wa_lead_msg_phone} ${payload.phone || "-"}`,
+        `${t.wa_lead_msg_budget} ${payload.budget || "-"}`,
+        `${t.wa_lead_msg_model} ${payload.model || "-"}`,
+        `${t.wa_lead_msg_city} ${payload.city || "-"}`,
+        `${t.wa_lead_msg_calc} ${payload.calc || "-"}`,
+      ];
+      return lines.join("\n");
+    }
+
+    function openWA(lang, payload){
+      const msg = buildWAMessage(lang, payload);
+      const url = SOCIALS.whatsapp(msg);
+      window.open(url, "_blank", "noopener");
+    }
+
+    /* =========================================================
+       Language + UI render
+    ========================================================= */
+    let currentLang = localStorage.getItem("atl_lang") || "ru";
+
+    function setLang(lang){
+      currentLang = lang;
+      localStorage.setItem("atl_lang", lang);
+
+      // data-i18n innerHTML
+      $$("[data-i18n]").forEach(el=>{
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang] && i18n[lang][key] !== undefined){
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      // placeholders
+      $$("[data-i18n-ph]").forEach(el=>{
+        const key = el.getAttribute("data-i18n-ph");
+        if (i18n[lang] && i18n[lang][key] !== undefined){
+          el.setAttribute("placeholder", i18n[lang][key]);
+        }
+      });
+
+      // active buttons
+      $$(".lang button").forEach(b=>{
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      // rebuild sections that depend on lang data
+      renderWhy();
+      renderSteps();
+      renderIncludedLists();
+      renderFilters();
+      renderCases();
+      renderTestimonials();
+      renderFAQ();
+
+      // footer
+      $("#footerPhone").textContent = DISPLAY_PHONE;
+      $("#footerCopy").textContent = "© " + COMPANY_NAME;
+      document.title = (lang === "ru")
+        ? "Atlantic Auto Import — Авто из США под ключ в Грузии"
+        : (lang === "en")
+          ? "Atlantic Auto Import — Cars from USA Turnkey in Georgia"
+          : "Atlantic Auto Import — ავტომობილები აშშ-დან საქართველოში";
+
+      // socials
+      $("#tgLink").href = SOCIALS.telegram;
+      $("#igLink").href = SOCIALS.instagram;
+      $("#ttLink").href = SOCIALS.tiktok;
+      $("#fbLink").href = SOCIALS.facebook;
+
+      // WhatsApp icon link opens generic message
+      const basePayload = { phone: "-", budget: "-", model: "-", city: "-", calc:"-" };
+      $("#waLink").href = SOCIALS.whatsapp(buildWAMessage(lang, basePayload));
+    }
+
+    /* =========================================================
+       Render blocks
+    ========================================================= */
+    function renderWhy(){
+      const wrap = $("#whyRow");
+      wrap.innerHTML = "";
+      const items = i18n[currentLang].why_items;
+      items.forEach(it=>{
+        const card = document.createElement("div");
+        card.className = "why-item";
+        card.innerHTML = `
+          <div class="why-head">
+            <div class="why-icon">${it.icon}</div>
+            <div>
+              <h3>${it.t}</h3>
+              <p>${it.d}</p>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderSteps(){
+      const wrap = $("#stepsRow");
+      wrap.innerHTML = "";
+      const steps = i18n[currentLang].proc_steps;
+      steps.forEach((s, idx)=>{
+        const card = document.createElement("div");
+        card.className = "step";
+        card.innerHTML = `
+          <div class="n">${idx+1}</div>
+          <h3>${s.t}</h3>
+          <p>${s.d}</p>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderIncludedLists(){
+      const incWrap = $("#incList");
+      const garWrap = $("#garList");
+      incWrap.innerHTML = "";
+      garWrap.innerHTML = "";
+
+      i18n[currentLang].inc_list.forEach((t)=>{
+        const row = document.createElement("div");
+        row.className = "li";
+        row.innerHTML = `<div class="b">✓</div><div>${t}</div>`;
+        incWrap.appendChild(row);
+      });
+
+      i18n[currentLang].gar_list.forEach((t)=>{
+        const row = document.createElement("div");
+        row.className = "li";
+        row.innerHTML = `<div class="b">✓</div><div>${t}</div>`;
+        garWrap.appendChild(row);
+      });
+    }
+
+    let activeFilter = "all";
+    function renderFilters(){
+      const wrap = $("#caseFilters");
+      wrap.innerHTML = "";
+
+      const labels = i18n[currentLang].filters;
+      const map = [
+        { id:"all", label: labels[0] },
+        { id:"budget", label: labels[1] },
+        { id:"mid", label: labels[2] },
+        { id:"premium", label: labels[3] },
+        { id:"ev", label: labels[4] },
+      ];
+
+      map.forEach(item=>{
+        const b = document.createElement("div");
+        b.className = "pill" + (activeFilter===item.id ? " active" : "");
+        b.textContent = item.label;
+        b.onclick = () => {
+          activeFilter = item.id;
+          renderFilters();
+          renderCases();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function caseMatchesSearch(c, q){
+      if (!q) return true;
+      const s = (c.model + " " + c.year + " " + c.note).toLowerCase();
+      return s.includes(q.toLowerCase());
+    }
+
+    function renderCases(){
+      const q = safeText($("#caseSearch").value);
+      const grid = $("#casesGrid");
+      grid.innerHTML = "";
+
+      const visible = CASES.filter(c=>{
+        if (activeFilter !== "all" && c.cat !== activeFilter) return false;
+        if (!caseMatchesSearch(c, q)) return false;
+        return true;
+      });
+
+      const btn1 = i18n[currentLang].case_btn1;
+      const btn2 = i18n[currentLang].case_btn2;
+
+      visible.forEach((c)=>{
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="img">
+            <div class="tag">${c.tag}</div>
+          </div>
+          <div class="body">
+            <div class="model">${c.model} ${c.year} <span style="color:rgba(255,255,255,.55); font-weight:700;">(${c.note})</span></div>
+            <div class="metaRow">
+              <div>${c.cat.toUpperCase()}</div>
+              <div>${COMPANY_NAME}</div>
+            </div>
+            <div class="priceRow">
+              <div class="mut">${c.old}</div>
+              <div class="big">${c.total}</div>
+            </div>
+            <div class="ctaRow">
+              <button class="btn secondary" type="button">${btn1}</button>
+              <button class="btn" type="button">${btn2}</button>
+            </div>
+          </div>
+        `;
+
+        const buttons = card.querySelectorAll("button");
+        // btn1: scroll to phone and prefill message
+        buttons[0].onclick = () => {
+          $("#phone").focus();
+          const msg = buildWAMessage(currentLang, {
+            phone: safeText($("#phone").value) || "-",
+            budget: "-",
+            model: `${c.model} ${c.year} (${c.cat})`,
+            city: "-",
+            calc: `${c.total} (example case)`
+          });
+          window.open(SOCIALS.whatsapp(msg), "_blank", "noopener");
+        };
+
+        // btn2: open WhatsApp directly with model details
+        buttons[1].onclick = () => {
+          const msg = buildWAMessage(currentLang, {
+            phone: safeText($("#phone").value) || "-",
+            budget: "-",
+            model: `${c.model} ${c.year} (${c.cat})`,
+            city: "-",
+            calc: "-"
+          });
+          window.open(SOCIALS.whatsapp(msg), "_blank", "noopener");
+        };
+
+        grid.appendChild(card);
+      });
+
+      // empty state
+      if (visible.length === 0){
+        const empty = document.createElement("div");
+        empty.style.gridColumn = "1 / -1";
+        empty.style.padding = "18px";
+        empty.style.borderRadius = "18px";
+        empty.style.border = "1px solid rgba(255,255,255,.12)";
+        empty.style.background = "rgba(255,255,255,.06)";
+        empty.style.color = "rgba(255,255,255,.78)";
+        empty.textContent = (currentLang === "ru")
+          ? "Ничего не найдено. Попробуйте другой запрос."
+          : (currentLang === "en")
+            ? "No results. Try another query."
+            : "ვერ მოიძებნა. სცადეთ სხვა ძიება.";
+        grid.appendChild(empty);
+      }
+    }
+
+    function renderTestimonials(){
+      const wrap = $("#testimonialsGrid");
+      wrap.innerHTML = "";
+      i18n[currentLang].testimonials.forEach(t=>{
+        const el = document.createElement("div");
+        el.className = "quote";
+        el.innerHTML = `
+          <div class="txt">"${t.txt}"</div>
+          <div class="who">
+            <div>
+              <div class="name">${t.name}</div>
+              <div class="meta">${t.meta}</div>
+            </div>
+            <div style="color:rgba(242,214,127,.9); font-weight:900;">★★★★★</div>
+          </div>
+        `;
+        wrap.appendChild(el);
+      });
+    }
+
+    function renderFAQ(){
+      const wrap = $("#faqList");
+      wrap.innerHTML = "";
+      i18n[currentLang].faq.forEach((f, idx)=>{
+        const item = document.createElement("div");
+        item.className = "faq-item";
+        item.innerHTML = `
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>${f.q}</span>
+            <span class="chev">⌄</span>
+          </button>
+          <div class="faq-a"><p>${f.a}</p></div>
+        `;
+        const qBtn = item.querySelector(".faq-q");
+        qBtn.onclick = () => {
+          const open = item.classList.toggle("open");
+          qBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+        wrap.appendChild(item);
+      });
+    }
+
+    /* =========================================================
+       Lead actions
+    ========================================================= */
+    function leadFromHero(){
+      const phone = safeText($("#phone").value);
+      if (!phone){
+        alert(i18n[currentLang].alert_need_phone);
+        $("#phone").focus();
+        return;
+      }
+      const payload = {
+        phone: "+995 " + phone.replace(/^\+?995\s*/,""),
+        budget: "-",
+        model: "-",
+        city: "-",
+        calc: "-"
+      };
+      alert(i18n[currentLang].alert_lead_ok);
+      openWA(currentLang, payload);
+    }
+
+    /* =========================================================
+       Calculator (simple but useful)
+       - Estimates based on type, damage, city and bid
+    ========================================================= */
+    function computeEstimate(){
+      const type = $("#calcType").value;
+      const dmg = $("#calcDamage").value;
+      const bid = Number($("#calcBid").value || 0);
+      const budget = Number($("#calcBudget").value || 0);
+      const city = $("#calcCity").value;
+      const phone = safeText($("#calcPhone").value);
+
+      // base fees (heuristic placeholders)
+      const typeBase = {
+        sedan: 5200,
+        suv: 6400,
+        lux: 8200,
+        ev: 7000
+      }[type] || 6000;
+
+      const dmgMult = {
+        light: 1.00,
+        mid: 1.12,
+        heavy: 1.28
+      }[dmg] || 1.0;
+
+      const cityAdj = {
+        tbilisi: 0,
+        batumi: 150,
+        kutaisi: 120
+      }[city] || 0;
+
+      // Auction/fees proxy
+      const auctionFees = Math.max(450, bid * 0.10);
+      const logistics = Math.max(1400, bid * 0.06);
+      const customs = Math.max(800, bid * 0.05);
+
+      const total = (bid + auctionFees + logistics + customs + typeBase + cityAdj) * dmgMult;
+
+      const breakdown = [
+        `Bid: ${formatMoney(bid)}`,
+        `Fees: ${formatMoney(auctionFees)}`,
+        `Logistics: ${formatMoney(logistics)}`,
+        `Customs: ${formatMoney(customs)}`,
+        `Service/Base: ${formatMoney(typeBase)}`,
+        `City adj.: ${formatMoney(cityAdj)}`,
+        `Damage mult.: x${dmgMult.toFixed(2)}`
+      ].join(" • ");
+
+      $("#calcTotal").textContent = formatMoney(total);
+      $("#calcBreakdown").textContent = breakdown;
+
+      // small guidance if budget provided
+      if (budget > 0){
+        const delta = budget - total;
+        const msg = (currentLang === "ru")
+          ? (delta >= 0
+              ? `Ваш бюджет покрывает оценку. Резерв: ${formatMoney(delta)}`
+              : `Оценка выше бюджета примерно на ${formatMoney(Math.abs(delta))}`)
+          : (currentLang === "en")
+            ? (delta >= 0
+                ? `Budget covers estimate. Reserve: ${formatMoney(delta)}`
+                : `Estimate exceeds budget by ~${formatMoney(Math.abs(delta))}`)
+            : (delta >= 0
+                ? `ბიუჯეტი საკმარისია. მარაგი: ${formatMoney(delta)}`
+                : `შეფასება აღემატება ბიუჯეტს ~${formatMoney(Math.abs(delta))}`);
+
+        $("#calcBreakdown").textContent = breakdown + " — " + msg;
+      }
+
+      return { total, breakdown, type, dmg, bid, budget, city, phone };
+    }
+
+    function resetCalc(){
+      $("#calcType").value = "sedan";
+      $("#calcDamage").value = "light";
+      $("#calcBid").value = "";
+      $("#calcBudget").value = "";
+      $("#calcCity").value = "tbilisi";
+      $("#calcPhone").value = "";
+      $("#calcTotal").textContent = "$ —";
+      $("#calcBreakdown").textContent = i18n[currentLang].calc_res_hint;
+    }
+
+    function sendCalcToWA(){
+      const r = computeEstimate();
+      const cityLabel = $("#calcCity").selectedOptions[0]?.textContent || r.city;
+      const payload = {
+        phone: r.phone ? "+995 " + r.phone.replace(/^\+?995\s*/,"") : "-",
+        budget: r.budget ? formatMoney(r.budget) : "-",
+        model: `${$("#calcType").selectedOptions[0]?.textContent || r.type}, ${$("#calcDamage").selectedOptions[0]?.textContent || r.dmg}, bid ${formatMoney(r.bid)}`,
+        city: cityLabel,
+        calc: formatMoney(r.total)
+      };
+      openWA(currentLang, payload);
+    }
+
+    /* =========================================================
+       Init + events
+    ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      // language buttons
+      $$(".lang button").forEach(btn=>{
+        btn.addEventListener("click", ()=> setLang(btn.dataset.lang));
+      });
+
+      // default language
+      setLang(currentLang);
+
+      // hero lead
+      $("#calcBtn").addEventListener("click", leadFromHero);
+
+      // smooth scroll buttons
+      $("#scrollCasesBtn").addEventListener("click", ()=> document.getElementById("cases").scrollIntoView({behavior:"smooth"}));
+      $("#scrollCalcBtn").addEventListener("click", ()=> document.getElementById("calculator").scrollIntoView({behavior:"smooth"}));
+      $("#ctaBtn").addEventListener("click", ()=> {
+        $("#phone").focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // cases search
+      $("#caseSearch").addEventListener("input", () => renderCases());
+
+      // calculator events
+      $("#calcCompute").addEventListener("click", computeEstimate);
+      $("#calcReset").addEventListener("click", resetCalc);
+      $("#calcSendWA").addEventListener("click", sendCalcToWA);
+
+      // initial renders already done in setLang()
+    });
+  </script>
+  <script>
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+
+  const input =
+    btn.closest("section,div,form")?.querySelector("input[type='tel'],input#phone,input[type='text']");
+  if (!input) return;
+
+  const phone = input.value.trim();
+  if (!phone) return;
+
+  fetch("/api/lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      phone: phone,
+      page: location.href,
+      lang: document.documentElement.lang || "ru",
+    }),
+  });
+});
+</script>
+</body>
+</html>
